@@ -136,6 +136,8 @@ Everything the app needs is set by `deploy/scaleway/pilot/containers.tf`. The ma
   (`llm_model`). The app's key serves as `OPENAI_API_KEY`.
   **`OPENAI_BASE_URL` contains the project ID:** `https://api.scaleway.ai/<project-id>/v1`. Without it,
   Scaleway answers `403 insufficient permissions to access the resource`, even with a valid key.
+  `llm_max_output_tokens` (default 1500, becomes `LLM_MAX_OUTPUT_TOKENS`) caps the model's answer when reading a
+  posting. The app's own default of 300 fails longer postings with `The model's answer was cut off at 300 tokens`.
   A different model can be set for CV matching: `cv_matching_model` in `pilot.tfvars`
   (becomes `CV_MATCHING_OPENAI_MODEL`). Empty means: same as `llm_model`. Reading postings stays on the
   smaller model. The variable must not reach the app empty, because an empty value counts as set and defeats
@@ -167,7 +169,7 @@ Authentik and Garage instead of Pocket ID and Scaleway. The pilot therefore publ
 - The texts are **not** in the public repository but in a private one (working title `ajm-pilot-legal`):
   `impressum.<language>.yaml` and `datenschutz.<language>.yaml`, at least `de`. The template with
   placeholders is in `deploy/scaleway/legal.example/`. It is not a finished legal text; a professional should review the texts.
-- In `pilot.tfvars`: `legal_dir = "../../../../ajm-pilot-legal"` (path to the checkout). Then `tofu apply`.
+- In `pilot.tfvars`: `legal_dir = "../../../../legal-scaleway"` (path to the checkout). Then `tofu apply`.
   OpenTofu creates the bucket `ajm-pilot-legal` (read-only for the app), uploads the files and sets
   `LEGAL_DOCUMENTS_S3_BUCKET` on the app.
 - A text change works the same way: change the YAML, `tofu apply`. The app picks it up within 30 s at most, without

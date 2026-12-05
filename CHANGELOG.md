@@ -20,6 +20,9 @@ orientation, not as a record of releases that happened.
 
 ### Changed
 
+- The Scaleway pilot sets `LLM_MAX_OUTPUT_TOKENS` (new variable `llm_max_output_tokens`,
+  default 1500). The app's default of 300 cut off the model's answer on longer postings.
+
 ### Fixed
 
 ## [0.2.0] - 2026-11-06
