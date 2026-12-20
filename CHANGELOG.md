@@ -30,6 +30,14 @@ orientation, not as a record of releases that happened.
 
 ### Fixed
 
+- Buttons whose spoken name did not contain their visible text now start with it, in all
+  four languages (WCAG 2.5.3, Label in Name). Voice control users can say what they see,
+  e.g. "click Send as email", which previously matched nothing because the button was
+  announced as "Send the application to … by email". Affects the application list's
+  status, preview, download and email buttons, the document defaults and review sharing,
+  the posting suggestions in the company form, link insertion in cover letters, and the
+  date filter reset.
+
 ## [0.2.0] - 2026-11-06
 
 ### Added

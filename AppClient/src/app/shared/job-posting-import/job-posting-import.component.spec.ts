@@ -1,11 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { provideTranslateService } from '@ngx-translate/core';
 
 import { ImportedPosting, JobPostingImportComponent, deadlineDate } from './job-posting-import.component';
 import { JobPostingImportStore } from '../../services/job-posting-import.store';
 import { expectNoAxeViolations } from '../../../testing/a11y';
+import { provideTestTranslations, t } from '../../../testing/i18n';
 
 describe('JobPostingImportComponent', () => {
   let fixture: ComponentFixture<JobPostingImportComponent>;
@@ -19,7 +19,7 @@ describe('JobPostingImportComponent', () => {
       providers: [
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
-        provideTranslateService({ fallbackLang: 'en' }),
+        provideTestTranslations(),
       ],
     }).compileComponents();
 
@@ -123,7 +123,7 @@ describe('JobPostingImportComponent', () => {
     }
 
     const matchButton = () => Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.merge-actions button'))
-      .find(b => b.textContent!.includes('HOME.MATCH_ACTION')) as HTMLButtonElement | undefined;
+      .find(b => b.textContent!.includes(t('HOME.MATCH_ACTION'))) as HTMLButtonElement | undefined;
 
     it('is not made unless the host asks for it', () => {
       showResult();

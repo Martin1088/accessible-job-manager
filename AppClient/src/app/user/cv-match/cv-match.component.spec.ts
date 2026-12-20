@@ -3,13 +3,14 @@ import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
 import { LiveAnnouncer } from '@angular/cdk/a11y';
-import { TranslateService, provideTranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 
 import { CvMatchComponent } from './cv-match.component';
 import { CvMatchResult, SkillAssessment } from '../../model/cv-match';
 import { DefaultDocument, Document } from '../../model/document';
 import { DEMO_MODE } from '../../demo/demo-mode';
 import { expectNoAxeViolations } from '../../../testing/a11y';
+import { provideTestTranslations, t } from '../../../testing/i18n';
 
 const cv = (over: Partial<Document> = {}): Document => ({
   id: 'cv-1', label: 'Lebenslauf', filename: 'cv.pdf', mimeType: 'application/pdf',
@@ -46,7 +47,7 @@ describe('CvMatchComponent', () => {
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         provideRouter([]),
-        provideTranslateService({ fallbackLang: 'en' }),
+        provideTestTranslations(),
         { provide: LiveAnnouncer, useValue: announcer },
       ],
     }).compileComponents();
@@ -95,7 +96,7 @@ describe('CvMatchComponent', () => {
       expect(fixture.componentInstance.cv()?.id).toBe('cv-1');
       const text = (fixture.nativeElement as HTMLElement).querySelector('.cv-default')!.textContent!;
       expect(text).toContain('CV');
-      expect(text).toContain('LANGUAGE.EN');
+      expect(text).toContain(t('LANGUAGE.EN'));
     });
 
     it('follows a switch of the interface language', () => {
@@ -111,7 +112,7 @@ describe('CvMatchComponent', () => {
       fixture.detectChanges();
       const el: HTMLElement = fixture.nativeElement;
       expect(fixture.componentInstance.cv()).toBeNull();
-      expect(el.textContent).toContain('MATCHING.NO_DEFAULT_CV');
+      expect(el.textContent).toContain(t('MATCHING.NO_DEFAULT_CV', { language: t('LANGUAGE.EN') }));
       expect(el.querySelector('a[href="/documents"]')).not.toBeNull();
       expect(fixture.componentInstance.canRun()).toBeFalse();
     });
@@ -168,7 +169,7 @@ describe('CvMatchComponent', () => {
 
       expect(fixture.componentInstance.result()).toBeNull();
       expect((fixture.nativeElement as HTMLElement).querySelector('.posting-preset')!.textContent)
-        .toContain('MATCHING.POSTING_PRESET_TEXT');
+        .toContain(t('MATCHING.POSTING_PRESET_TEXT'));
     });
 
     it('takes focus to its heading when the page has just opened it', async () => {
@@ -264,7 +265,7 @@ describe('CvMatchComponent', () => {
     TestBed.overrideProvider(DEMO_MODE, { useValue: true });
     const fixture = create();
     runWithUrl(fixture);
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('MATCHING.DEMO_SAMPLE');
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(t('MATCHING.DEMO_SAMPLE'));
   });
 
   describe('embedded on the home page', () => {

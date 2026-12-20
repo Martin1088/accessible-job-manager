@@ -2,10 +2,10 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
 
 import { JobSearchComponent } from './job-search.component';
 import { expectNoAxeViolations } from '../../../testing/a11y';
+import { provideTestTranslations } from '../../../testing/i18n';
 
 describe('JobSearchComponent', () => {
   let http: HttpTestingController;
@@ -17,7 +17,7 @@ describe('JobSearchComponent', () => {
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         provideRouter([]),
-        provideTranslateService({ fallbackLang: 'en' })
+        provideTestTranslations()
       ]
     }).compileComponents();
     http = TestBed.inject(HttpTestingController);

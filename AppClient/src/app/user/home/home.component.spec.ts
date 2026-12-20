@@ -3,13 +3,13 @@ import { By } from '@angular/platform-browser';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { HomeComponent } from './home.component';
 import { AuthService, UserMe } from '../../core/auth.service';
 import { JobPostingImportComponent } from '../../shared/job-posting-import/job-posting-import.component';
 import { expectNoAxeViolations } from '../../../testing/a11y';
+import { provideTestTranslations } from '../../../testing/i18n';
 
 const user: UserMe = { sub: 'u1', name: 'Sabine Vogt', email: 'sabine@example.org', roles: ['USER'] };
 
@@ -21,7 +21,7 @@ describe('HomeComponent', () => {
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         provideRouter([]),
-        provideTranslateService({ fallbackLang: 'en' }),
+        provideTestTranslations(),
         { provide: AuthService, useValue: { me$: of(user) } },
       ],
       // The CV matching sits in a @defer block; the tests render it by hand.

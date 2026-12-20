@@ -4,7 +4,6 @@ import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { NEVER, of, throwError } from 'rxjs';
 import { HttpErrorResponse, HttpHeaders, HttpResponse } from '@angular/common/http';
-import { provideTranslateService } from '@ngx-translate/core';
 
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 
@@ -17,6 +16,7 @@ import { Application } from '../../model/application';
 import { DefaultDocument, Document } from '../../model/document';
 import { HtmlLetterTemplate } from '../../model/cover-letter';
 import { expectNoAxeViolations } from '../../../testing/a11y';
+import { provideTestTranslations, t } from '../../../testing/i18n';
 
 const APPLICATION: Application = {
   id: 7,
@@ -78,7 +78,7 @@ describe('ApplicationListComponent', () => {
         { provide: CompanyService, useValue: { getAll: () => of(companies) } },
         { provide: Router, useValue: jasmine.createSpyObj('Router', ['navigate']) },
         { provide: ActivatedRoute, useValue: { queryParams: of({}) } },
-        provideTranslateService({ fallbackLang: 'en' }),
+        provideTestTranslations(),
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
       ]
@@ -393,16 +393,16 @@ describe('ApplicationListComponent', () => {
 
     it('counts the enclosed documents in their own column', () => {
       const el: HTMLElement = createWith({ enclosed: [CV, CERT] }).nativeElement;
-      expect(el.querySelector('td[data-label="APPLICATIONS.COL_DOCUMENTS"]')?.textContent?.trim())
-        .toBe('APPLICATIONS.DOCUMENTS_COUNT_OTHER');
+      expect(el.querySelector(`td[data-label="${t('APPLICATIONS.COL_DOCUMENTS')}"]`)?.textContent?.trim())
+        .toBe(t('APPLICATIONS.DOCUMENTS_COUNT_OTHER', { count: 2 }));
     });
 
     it('groups what can be enclosed by type, in reading order, and leaves templates out', () => {
       const el = open(createWith({ enclosed: [CV] }));
       expect(Array.from(el.querySelectorAll('.documents-panel legend')).map(l => l.textContent!.trim()))
-        .toEqual(['APPLICATIONS.DOCUMENTS_GROUP_CV', 'APPLICATIONS.DOCUMENTS_GROUP_CERTIFICATE']);
+        .toEqual([t('APPLICATIONS.DOCUMENTS_GROUP_CV'), t('APPLICATIONS.DOCUMENTS_GROUP_CERTIFICATE')]);
       expect(Array.from(el.querySelectorAll('.document-option')).map(l => l.textContent!.replace(/\s+/g, ' ').trim()))
-        .toEqual(['Lebenslauf (LANGUAGE.DE)', 'Ausbildung (LANGUAGE.DE)', 'Zeugnis (LANGUAGE.DE)']);
+        .toEqual(['Lebenslauf', 'Ausbildung', 'Zeugnis'].map(label => `${label} (${t('LANGUAGE.DE')})`));
       expect(el.textContent).not.toContain('Vorlage');
       expect(checked(el)).toEqual(['Lebenslauf']);
     });
@@ -444,8 +444,9 @@ describe('ApplicationListComponent', () => {
 
       expect(applicationServiceSpy.setDocuments).toHaveBeenCalledWith(APPLICATION.id!, ['cv']);
       expect(own.componentInstance.documentsFor).toBeNull();
-      expect(own.componentInstance.rows[0].documentsLabel).toBe('APPLICATIONS.DOCUMENTS_COUNT_ONE');
-      expect(announcer.announce).toHaveBeenCalledWith('APPLICATIONS.DOCUMENTS_SAVED', 'polite');
+      expect(own.componentInstance.rows[0].documentsLabel).toBe(t('APPLICATIONS.DOCUMENTS_COUNT_ONE'));
+      expect(announcer.announce).toHaveBeenCalledWith(
+        t('APPLICATIONS.DOCUMENTS_SAVED', { company: APPLICATION.companyName, count: 1 }), 'polite');
     });
 
     it('moves focus to the panel heading, and back to the row\'s button after saving', async () => {
@@ -475,7 +476,7 @@ describe('ApplicationListComponent', () => {
       own.detectChanges();
 
       expect(own.componentInstance.documentsFor).not.toBeNull();
-      expect(el.querySelector('.documents-panel [role="alert"]')?.textContent).toContain('APPLICATIONS.ERROR_DOCUMENTS_SAVE');
+      expect(el.querySelector('.documents-panel [role="alert"]')?.textContent).toContain(t('APPLICATIONS.ERROR_DOCUMENTS_SAVE'));
     });
 
     it('has no axe-detectable accessibility violations with the panel open', async () => {

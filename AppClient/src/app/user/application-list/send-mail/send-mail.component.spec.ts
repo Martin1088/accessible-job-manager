@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { LiveAnnouncer } from '@angular/cdk/a11y';
-import { provideTranslateService } from '@ngx-translate/core';
 import { Subject, of, throwError } from 'rxjs';
 
 import { MailApplication, SendMailComponent } from './send-mail.component';
@@ -8,6 +7,7 @@ import { ApplicationMailService, PreparedMail } from './application-mail.service
 import { ApplicationService } from '../../../services/application.service';
 import { Application } from '../../../model/application';
 import { expectNoAxeViolations } from '../../../../testing/a11y';
+import { provideTestTranslations, t } from '../../../../testing/i18n';
 
 const APPLICATION: MailApplication = {
   id: 7,
@@ -74,7 +74,7 @@ describe('SendMailComponent', () => {
         { provide: ApplicationMailService, useValue: mails },
         { provide: ApplicationService, useValue: applications },
         { provide: LiveAnnouncer, useValue: announcer },
-        provideTranslateService({ fallbackLang: 'en' }),
+        provideTestTranslations(),
       ],
     }).compileComponents();
   });
@@ -84,7 +84,7 @@ describe('SendMailComponent', () => {
 
     expect(mails.prepare).toHaveBeenCalledWith(7, jasmine.objectContaining({ id: 'tpl-1' }), []);
     expect(fixture.componentInstance.step()).toBe('READY');
-    expect(announcer.announce).toHaveBeenCalledWith('APPLICATIONS.MAIL_READY', 'polite');
+    expect(announcer.announce).toHaveBeenCalledWith(t('APPLICATIONS.MAIL_READY', { count: 2, size: '1.8 MB' }), 'polite');
     expect(fixture.nativeElement.querySelectorAll('.attachments li').length).toBe(2);
   });
 
@@ -112,7 +112,7 @@ describe('SendMailComponent', () => {
     mails.share.and.returnValue(new Promise(() => {}));
     const fixture = create(true);
 
-    button(fixture, 'APPLICATIONS.MAIL_SHARE').click();
+    button(fixture, t('APPLICATIONS.MAIL_SHARE')).click();
 
     expect(mails.share).toHaveBeenCalledWith(MAIL);
   });
@@ -149,12 +149,12 @@ describe('SendMailComponent', () => {
     });
     const fixture = create(false);
 
-    button(fixture, 'APPLICATIONS.MAIL_EML_DOWNLOAD').click();
+    button(fixture, t('APPLICATIONS.MAIL_EML_DOWNLOAD')).click();
     fixture.detectChanges();
     await fixture.whenStable();
 
     expect(mails.eml).toHaveBeenCalledWith(MAIL, undefined);
-    expect(saved).toEqual(['APPLICATIONS.MAIL_EML_FILENAME']);
+    expect(saved).toEqual([t('APPLICATIONS.MAIL_EML_FILENAME', { company: 'Acme_GmbH' })]);
     expect(fixture.componentInstance.step()).toBe('CONFIRM');
     expect(document.activeElement?.id).toBe('send-mail-confirm');
     await expectNoAxeViolations(fixture);
@@ -165,7 +165,7 @@ describe('SendMailComponent', () => {
     fixture.componentInstance.handedOver();
     fixture.detectChanges();
 
-    button(fixture, 'APPLICATIONS.MAIL_CONFIRM_YES').click();
+    button(fixture, t('APPLICATIONS.MAIL_CONFIRM_YES')).click();
 
     const today = new Date();
     const iso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
@@ -190,7 +190,7 @@ describe('SendMailComponent', () => {
     fixture.componentInstance.handedOver();
     fixture.detectChanges();
 
-    button(fixture, 'APPLICATIONS.MAIL_CONFIRM_NO').click();
+    button(fixture, t('APPLICATIONS.MAIL_CONFIRM_NO')).click();
 
     expect(applications.update).not.toHaveBeenCalled();
     expect(closed).toEqual([false]);
@@ -202,7 +202,7 @@ describe('SendMailComponent', () => {
     fixture.componentInstance.handedOver();
     fixture.detectChanges();
 
-    button(fixture, 'APPLICATIONS.MAIL_CONFIRM_YES').click();
+    button(fixture, t('APPLICATIONS.MAIL_CONFIRM_YES')).click();
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('[role="alert"]')).not.toBeNull();
@@ -214,7 +214,7 @@ describe('SendMailComponent', () => {
 
     expect(fixture.nativeElement.querySelector('[role="alert"]')).not.toBeNull();
     mails.prepare.and.returnValue(of(MAIL));
-    button(fixture, 'APPLICATIONS.MAIL_RETRY').click();
+    button(fixture, t('APPLICATIONS.MAIL_RETRY')).click();
 
     expect(fixture.componentInstance.step()).toBe('READY');
   });

@@ -1,11 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { provideTranslateService } from '@ngx-translate/core';
 
 import { GuideComponent } from './guide.component';
 import { AppRole } from '../../core/auth.service';
 import { expectNoAxeViolations } from '../../../testing/a11y';
+import { provideTestTranslations } from '../../../testing/i18n';
 
 /**
  * The guide is navigated by heading, not by links on the page. Two attempts at
@@ -40,7 +40,7 @@ describe('GuideComponent', () => {
       providers: [
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
-        provideTranslateService({ fallbackLang: 'en' })
+        provideTestTranslations()
       ]
     }).compileComponents();
 

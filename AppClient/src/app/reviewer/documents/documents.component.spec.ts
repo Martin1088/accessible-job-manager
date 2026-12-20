@@ -1,10 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { provideTranslateService } from '@ngx-translate/core';
 
 import { ReviewerDocumentsComponent } from './documents.component';
 import { expectNoAxeViolations } from '../../../testing/a11y';
+import { provideTestTranslations, t } from '../../../testing/i18n';
 
 const SHARED = [
   {
@@ -24,7 +24,7 @@ describe('ReviewerDocumentsComponent', () => {
       providers: [
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
-        provideTranslateService({ fallbackLang: 'en' }),
+        provideTestTranslations(),
       ],
     }).compileComponents();
   });
@@ -73,9 +73,7 @@ describe('ReviewerDocumentsComponent', () => {
     fixture.detectChanges();
 
     expect(component.showReviewForm).toBe(true);
-    // No translation loader is configured in this test setup, so instant() returns the
-    // raw key - matching how other specs in this app assert on untranslated button text.
-    expect(component.pendingReviewLabel).toBe('REVIEWER.REVIEW_LABEL_SUGGESTED');
+    expect(component.pendingReviewLabel).toBe(t('REVIEWER.REVIEW_LABEL_SUGGESTED', { label: SHARED[0].documents[0].label }));
 
     component.confirmReviewUpload();
 

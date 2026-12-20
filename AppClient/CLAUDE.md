@@ -19,6 +19,14 @@ sudo apt-get update && sudo apt-get install -y chromium
 export CHROME_BIN=/usr/bin/chromium
 ```
 
+Component specs provide translations with `provideTestTranslations()` from
+`src/testing/i18n.ts`, which serves the real `en.json` synchronously, and assert on text
+with `t('KEY', params)`. Do not go back to `provideTranslateService()` without a loader:
+templates then render raw keys, and axe compares an aria-label with visible text it can
+no longer see, so `label-content-name-mismatch` fails on correct markup and passes on
+broken markup. Values that are keys on purpose (a column's `label`, an input such as
+`fallbackKey`) stay raw keys in the spec.
+
 Because the file is supplied, `@angular/build:karma` no longer injects its own
 defaults — `frameworks`, `plugins` and `reporters` are restated there and have to stay.
 
@@ -33,6 +41,12 @@ Accessibility is a core requirement, not an afterthought:
 - **Data tables** — `<caption>`, `scope="col"` on all `<th>`, three-state sort with `aria-sort`, `role="status"` on empty state
 - **Forms** — `aria-required`, `aria-describedby`, `<label>` for every input
 - **Alerts** — `role="alert"` on error messages for live-region announcement
+- **Label in Name** (WCAG 2.5.3) — an `aria-label` must contain the control's visible
+  text word for word, preferably at the start, followed by the context: visible "Send as
+  email", name "Send as email: the application to {{company}}". A voice control user says what they see; "Send the
+  application to … by email" does not contain "Send as email" and matches nothing. This
+  holds per locale, so check all four files. axe's `label-content-name-mismatch` catches
+  a miss, but only because the specs render real text (see Running the tests).
 - **Definition lists** — `<dl>`/`<dt>`/`<dd>` for key-value profile data
 - **Colour** — never hardcode a text colour. Muted/secondary text uses
   `var(--color-text-muted)`, defined once per theme in `src/styles.scss`. The hardcoded

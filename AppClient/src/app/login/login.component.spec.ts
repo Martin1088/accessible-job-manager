@@ -2,13 +2,14 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { signal } from '@angular/core';
 
 import { LoginComponent } from './login.component';
 import { DEMO_CONTROLS, DEMO_MODE, DemoControls, DemoRole } from '../demo/demo-mode';
 import { expectNoAxeViolations } from '../../testing/a11y';
 import { LegalDocument } from '../legal/legal-document.model';
+import { provideTestTranslations } from '../../testing/i18n';
 
 /** What a deployment that publishes the notice returns. */
 const DEMO_NOTICE: LegalDocument = {
@@ -37,7 +38,7 @@ describe('LoginComponent', () => {
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         provideRouter([]),
-        provideTranslateService({ fallbackLang: 'en' })
+        provideTestTranslations()
       ]
     }).compileComponents();
 
@@ -167,7 +168,7 @@ describe('LoginComponent (demo build)', () => {
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         provideRouter([]),
-        provideTranslateService({ fallbackLang: 'en' }),
+        provideTestTranslations(),
         { provide: DEMO_MODE, useValue: true },
         { provide: DEMO_CONTROLS, useValue: controls },
       ]

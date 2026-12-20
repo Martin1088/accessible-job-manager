@@ -2,11 +2,11 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
 
 import { CompanyListComponent } from './company-list.component';
 import { Company } from '../../model/company';
 import { expectNoAxeViolations } from '../../../testing/a11y';
+import { provideTestTranslations, t } from '../../../testing/i18n';
 
 describe('CompanyListComponent', () => {
   let http: HttpTestingController;
@@ -25,7 +25,7 @@ describe('CompanyListComponent', () => {
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         provideRouter([]),
-        provideTranslateService({ fallbackLang: 'en' })
+        provideTestTranslations()
       ]
     }).compileComponents();
     http = TestBed.inject(HttpTestingController);
@@ -156,7 +156,7 @@ describe('CompanyListComponent (advisor context)', () => {
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         provideRouter([]),
-        provideTranslateService({ fallbackLang: 'en' }),
+        provideTestTranslations(),
         {
           provide: ActivatedRoute,
           useValue: { snapshot: { data: { companyBasePath: '/advisor/companies' } } }
@@ -192,7 +192,7 @@ describe('CompanyListComponent (advisor context)', () => {
 
     fixture.componentInstance.submitSuggestion();
 
-    expect(fixture.componentInstance.suggestError).toBe('COMPANIES.SUGGEST_SELECT_USER_REQUIRED');
+    expect(fixture.componentInstance.suggestError).toBe(t('COMPANIES.SUGGEST_SELECT_USER_REQUIRED'));
   });
 
   it('posts the row\'s own position id alongside the chosen user and message', () => {
