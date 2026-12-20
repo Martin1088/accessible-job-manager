@@ -1,5 +1,5 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting, TestRequest } from '@angular/common/http/testing';
@@ -7,6 +7,7 @@ import { HttpTestingController, provideHttpClientTesting, TestRequest } from '@a
 import { DataProtectionComponent } from './data-protection.component';
 import { LEGAL_FIXTURE } from '../legal-document.fixture';
 import { expectNoAxeViolations } from '../../../testing/a11y';
+import { provideTestTranslations } from '../../../testing/i18n';
 
 describe('DataProtectionComponent', () => {
   let http: HttpTestingController;
@@ -16,7 +17,7 @@ describe('DataProtectionComponent', () => {
     await TestBed.configureTestingModule({
       imports: [DataProtectionComponent],
       providers: [
-        provideTranslateService({ fallbackLang: 'en' }),
+        provideTestTranslations(),
         provideRouter([]),
         provideHttpClient(),
         provideHttpClientTesting()

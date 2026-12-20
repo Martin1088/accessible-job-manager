@@ -2,12 +2,12 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
 
 import { PreferencesComponent } from './preferences.component';
 import { PreferencesService } from '../../services/preferences.service';
 import { DEFAULT_PREFERENCES, UserPreferences } from '../../model/user-preferences';
 import { expectNoAxeViolations } from '../../../testing/a11y';
+import { provideTestTranslations } from '../../../testing/i18n';
 
 describe('PreferencesComponent', () => {
   let http: HttpTestingController;
@@ -20,7 +20,7 @@ describe('PreferencesComponent', () => {
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         provideRouter([]),
-        provideTranslateService({ fallbackLang: 'en' })
+        provideTestTranslations()
       ]
     }).compileComponents();
     http = TestBed.inject(HttpTestingController);

@@ -2,13 +2,13 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
 
 import { ProfileComponent } from './profile.component';
 import { UserProfile } from '../../model/user-profile';
 import { PreferencesService } from '../../services/preferences.service';
 import { DEFAULT_PREFERENCES, UserPreferences } from '../../model/user-preferences';
 import { expectNoAxeViolations } from '../../../testing/a11y';
+import { provideTestTranslations } from '../../../testing/i18n';
 
 describe('ProfileComponent', () => {
   let http: HttpTestingController;
@@ -27,7 +27,7 @@ describe('ProfileComponent', () => {
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         provideRouter([]),
-        provideTranslateService({ fallbackLang: 'en' })
+        provideTestTranslations()
       ]
     }).compileComponents();
     http = TestBed.inject(HttpTestingController);
@@ -154,7 +154,7 @@ describe('ProfileComponent', () => {
 
       fixture.componentInstance.exportData('CSV');
 
-      // provideTranslateService above bootstraps with fallbackLang 'en'.
+      // provideTestTranslations() above bootstraps in English.
       expect(exportRequest().request.params.get('language')).toBe('ENGLISH');
       http.expectNone(r => r.url === '/api/export/companies');
     });

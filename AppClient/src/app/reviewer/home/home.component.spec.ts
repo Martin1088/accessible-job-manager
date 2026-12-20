@@ -2,11 +2,11 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
 
 import { HomeComponent } from './home.component';
 import { Relationship } from '../../model/relationship';
 import { expectNoAxeViolations } from '../../../testing/a11y';
+import { provideTestTranslations, t } from '../../../testing/i18n';
 
 const link = (id: string, overrides: Partial<Relationship>): Relationship => ({
   id,
@@ -47,7 +47,7 @@ describe('HomeComponent (Reviewer)', () => {
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         provideRouter([]),
-        provideTranslateService({ fallbackLang: 'en' })
+        provideTestTranslations()
       ]
     }).compileComponents();
   });
@@ -98,7 +98,7 @@ describe('HomeComponent (Reviewer)', () => {
     const { el, http } = render();
 
     const accept = Array.from(el.querySelectorAll<HTMLButtonElement>('app-data-table button'))
-      .find(b => b.textContent?.trim() === 'REVIEWER.REQ_ACCEPT');
+      .find(b => b.textContent?.trim() === t('REVIEWER.REQ_ACCEPT'));
     accept!.click();
 
     const call = http.expectOne('/api/relationships/rel-2/accept');

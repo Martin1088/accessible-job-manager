@@ -1,10 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 
 import { LegalDocumentComponent } from './legal-document.component';
 import { LEGAL_FIXTURE } from '../legal-document.fixture';
 import { LegalDocument } from '../legal-document.model';
 import { expectNoAxeViolations } from '../../../testing/a11y';
+import { provideTestTranslations } from '../../../testing/i18n';
 
 describe('LegalDocumentComponent', () => {
   let fixture: ComponentFixture<LegalDocumentComponent>;
@@ -12,7 +13,7 @@ describe('LegalDocumentComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [LegalDocumentComponent],
-      providers: [provideTranslateService({ fallbackLang: 'en' })]
+      providers: [provideTestTranslations()]
     }).compileComponents();
 
     TestBed.inject(TranslateService).use('en');
