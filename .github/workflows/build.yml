@@ -1,7 +1,12 @@
 name: Build (Gradle)
 
 on:
+  # Only the long-lived branches build on push. A feature branch builds through its
+  # pull request; triggering on both ran the full build twice, at the same moment,
+  # per push - enough parallel dependency downloads for Maven Central to answer 429.
+  # A branch without a pull request can still be built via workflow_dispatch.
   push:
+    branches: [main, develop]
   pull_request:
   workflow_dispatch:
 
