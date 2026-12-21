@@ -1,9 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
 
 import { ErrorTextComponent } from './error-text.component';
 import { HttpFailure } from '../../core/http-error';
 import { expectNoAxeViolations } from '../../../testing/a11y';
+import { provideTestTranslations, t } from '../../../testing/i18n';
 
 describe('ErrorTextComponent', () => {
   let fixture: ComponentFixture<ErrorTextComponent>;
@@ -11,7 +11,7 @@ describe('ErrorTextComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ErrorTextComponent],
-      providers: [provideTranslateService({ fallbackLang: 'en' })],
+      providers: [provideTestTranslations()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ErrorTextComponent);
@@ -32,7 +32,7 @@ describe('ErrorTextComponent', () => {
     const text = render({ kind: 'reported', message: 'This site does not allow automated access (403).', status: 502 });
 
     expect(text).toBe('This site does not allow automated access (403).');
-    expect(text).not.toContain('HOME.JOB_SEARCH_ERROR');
+    expect(text).not.toContain(t('HOME.JOB_SEARCH_ERROR'));
   });
 
   /**
@@ -43,22 +43,22 @@ describe('ErrorTextComponent', () => {
   it('does not blame the URL when the server was unreachable', () => {
     const text = render({ kind: 'offline', message: '', status: 0 });
 
-    expect(text).toContain('ERROR.OFFLINE');
-    expect(text).not.toContain('HOME.JOB_SEARCH_ERROR');
+    expect(text).toContain(t('ERROR.OFFLINE'));
+    expect(text).not.toContain(t('HOME.JOB_SEARCH_ERROR'));
   });
 
   it('names the session rather than the endpoint when the login expired', () => {
     const text = render({ kind: 'unauthenticated', message: '', status: 401 });
 
-    expect(text).toContain('ERROR.SESSION_EXPIRED');
-    expect(text).not.toContain('HOME.JOB_SEARCH_ERROR');
+    expect(text).toContain(t('ERROR.SESSION_EXPIRED'));
+    expect(text).not.toContain(t('HOME.JOB_SEARCH_ERROR'));
   });
 
   it('falls back to the caller\'s wording and keeps the status when the server gave no reason', () => {
     const text = render({ kind: 'server', message: '', status: 500 });
 
-    expect(text).toContain('HOME.JOB_SEARCH_ERROR');
-    expect(text).toContain('ERROR.STATUS');
+    expect(text).toContain(t('HOME.JOB_SEARCH_ERROR'));
+    expect(text).toContain(t('ERROR.STATUS', { status: 500 }));
   });
 
   it('has no axe-detectable accessibility violations', async () => {

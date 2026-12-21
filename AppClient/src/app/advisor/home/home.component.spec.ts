@@ -2,10 +2,10 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
 
 import { HomeComponent } from './home.component';
 import { expectNoAxeViolations } from '../../../testing/a11y';
+import { provideTestTranslations } from '../../../testing/i18n';
 
 describe('HomeComponent (Advisor)', () => {
   beforeEach(async () => {
@@ -15,7 +15,7 @@ describe('HomeComponent (Advisor)', () => {
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         provideRouter([]),
-        provideTranslateService({ fallbackLang: 'en' })
+        provideTestTranslations()
       ]
     }).compileComponents();
   });

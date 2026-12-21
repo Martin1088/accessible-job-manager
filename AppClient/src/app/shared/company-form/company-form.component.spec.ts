@@ -3,13 +3,14 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { of } from 'rxjs';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 
 import { CompanyFormComponent } from './company-form.component';
 import { Company } from '../../model/company';
 import { CompanyService } from '../../services/company.service';
 import { SuggestionService } from '../../services/suggestion.service';
 import { expectNoAxeViolations } from '../../../testing/a11y';
+import { provideTestTranslations } from '../../../testing/i18n';
 
 describe('CompanyFormComponent', () => {
   let component: CompanyFormComponent;
@@ -41,7 +42,7 @@ describe('CompanyFormComponent', () => {
           provide: ActivatedRoute,
           useValue: { snapshot: { paramMap: { get: () => routeId } } }
         },
-        provideTranslateService({ fallbackLang: 'en' }),
+        provideTestTranslations(),
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
       ]

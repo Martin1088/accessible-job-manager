@@ -22,6 +22,28 @@ orientation, not as a record of releases that happened.
 
 ### Fixed
 
+## [0.2.1] - 2026-12-21
+
+### Changed
+
+- The Scaleway pilot sets `LLM_MAX_OUTPUT_TOKENS` (new variable `llm_max_output_tokens`,
+  default 1500). The app's default of 300 cut off the model's answer on longer postings.
+
+### Removed
+
+- The Scaleway pilot no longer defines the two Serverless SQL databases left over from
+  the move to Managed PostgreSQL; applying it deletes them if they still exist.
+
+### Fixed
+
+- Buttons whose spoken name did not contain their visible text now start with it, in all
+  four languages (WCAG 2.5.3, Label in Name). Voice control users can say what they see,
+  e.g. "click Send as email", which previously matched nothing because the button was
+  announced as "Send the application to … by email". Affects the application list's
+  status, preview, download and email buttons, the document defaults and review sharing,
+  the posting suggestions in the company form, link insertion in cover letters, and the
+  date filter reset.
+
 ## [0.2.0] - 2026-11-06
 
 ### Added

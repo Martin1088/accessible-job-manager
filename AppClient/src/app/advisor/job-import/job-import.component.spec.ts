@@ -2,11 +2,11 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { provideTranslateService } from '@ngx-translate/core';
 
 import { JobImportComponent } from './job-import.component';
 import { ImportedPosting } from '../../shared/job-posting-import/job-posting-import.component';
 import { expectNoAxeViolations } from '../../../testing/a11y';
+import { provideTestTranslations } from '../../../testing/i18n';
 
 describe('JobImportComponent', () => {
   let fixture: ComponentFixture<JobImportComponent>;
@@ -29,7 +29,7 @@ describe('JobImportComponent', () => {
       imports: [JobImportComponent],
       providers: [
         { provide: Router, useValue: routerSpy },
-        provideTranslateService({ fallbackLang: 'en' }),
+        provideTestTranslations(),
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
       ],

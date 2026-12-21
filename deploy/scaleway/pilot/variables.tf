@@ -89,6 +89,15 @@ variable "llm_model" {
   default     = "mistral-small-3.2-24b-instruct-2506"
 }
 
+variable "llm_max_output_tokens" {
+  description = <<-EOT
+    Obergrenze für die Antwort des Modells beim Einlesen einer Anzeige (LLM_MAX_OUTPUT_TOKENS).
+    Der Standard der App ist 300 und schneidet längere Antworten ab ("cut off at 300 tokens").
+  EOT
+  type        = number
+  default     = 1500
+}
+
 variable "cv_matching_model" {
   description = <<-EOT
     Modell nur für den CV-Abgleich bei Scaleway Generative APIs. Leer = wie llm_model.

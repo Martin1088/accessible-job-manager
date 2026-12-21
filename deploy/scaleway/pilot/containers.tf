@@ -135,6 +135,8 @@ resource "scaleway_container" "app" {
     # gültigem Schlüssel mit GenerativeApisModelAccess.
     OPENAI_BASE_URL = "https://api.scaleway.ai/${var.project_id}/v1"
     OPENAI_MODEL    = var.llm_model
+    # The app default of 300 cuts off the model's answer on longer postings.
+    LLM_MAX_OUTPUT_TOKENS = tostring(var.llm_max_output_tokens)
 
     OIDC_ISSUER_URI   = "https://${local.id_host}"
     OIDC_AUTH_URI     = "https://${local.id_host}/authorize"
